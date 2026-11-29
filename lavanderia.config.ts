@@ -13,7 +13,6 @@
 export const SUPABASE_URL = 'https://PASTE-YOUR-PROJECT.supabase.co';
 
 export const SUPABASE_ANON_KEY = 'PASTE-YOUR-ANON-KEY';
-
 // ------------------------------------------------------------
 // Nothing below needs editing. Environment variables, if you
 // ever set them in Vercel, win over the values above.
