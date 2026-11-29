@@ -1,33 +1,27 @@
-import { redirect } from 'next/navigation';
-import { serverClient } from '@/lib/supabase-server';
-import type { Branch, Profile } from '@/lib/types';
-import Shell from './shell';
+import type { Metadata, Viewport } from 'next';
+import { Instrument_Sans } from 'next/font/google';
+import './globals.css';
 
-/** Loads who is signed in and which branches they may see, then draws the shell. */
-export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const supabase = await serverClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect('/login');
+const sans = Instrument_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
-  const { data: profile } = await supabase
-    .from('profiles').select('id, full_name, role, active').eq('id', user.id).single<Profile>();
+export const metadata: Metadata = {
+  title: 'Lavanderia Laundry Services',
+  description: 'POS, production, inventory and reporting for Lavanderia Laundry Services.',
+  manifest: '/manifest.webmanifest',
+  icons: { icon: '/icon-192.png', apple: '/apple-touch-icon.png' },
+};
 
-  if (!profile?.active) {
-    return (
-      <main className="grid min-h-screen place-items-center p-5">
-        <div className="card max-w-[440px] text-center">
-          <h1 className="mb-2 text-lg font-bold">This account isn&apos;t active yet</h1>
-          <p className="text-ink2">Ask the owner to switch it on in Settings → Users &amp; PINs.</p>
-          <form action="/auth/signout" method="post" className="mt-4">
-            <button className="btn">Sign out</button>
-          </form>
-        </div>
-      </main>
-    );
-  }
+export const viewport: Viewport = {
+  themeColor: '#007EAB',
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
 
-  const { data: branches } = await supabase
-    .from('branches').select('id, code, name, address').eq('active', true).order('name').returns<Branch[]>();
-
-  return <Shell profile={profile} branches={branches ?? []}>{children}</Shell>;
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={sans.variable}>
+      <body className="font-sans">{children}</body>
+    </html>
+  );
 }
