@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens from spec.md section 10. Brand colors come from the logo. */
+:root {
+  --bg:#F5F7F9; --surface:#FFFFFF; --surface2:#F9FBFC; --hover:#F0F4F7; --line:#E5EAEF; --line2:#D9E0E7;
+  --ink:#132331; --ink2:#4D5C6A; --ink3:#86939F;
+  --brand:#007EAB; --brand-ink:#FFFFFF; --brand-soft:#E5F3F8; --brand-deep:#005E80;
+  --accent:#4FAD49; --accent-soft:#EBF6EA;
+  --ok:#2E8A2A; --ok-soft:#E7F4E6; --warn:#AD6F0A; --warn-soft:#FDF4E1; --bad:#C53D30; --bad-soft:#FDECEA;
+  --blue:#2465B8; --blue-soft:#E8EFFA; --orange:#C4651C; --orange-soft:#FDF0E5;
+  --violet:#6A4FC4; --violet-soft:#F0ECFB; --grey-soft:#EEF1F4;
+  --shadow-sm:0 1px 2px rgba(19,35,49,.04);
+  --shadow:0 1px 2px rgba(19,35,49,.04),0 6px 20px rgba(19,35,49,.045);
+  --shadow-lg:0 24px 64px rgba(19,35,49,.18);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#0F151B; --surface:#161E26; --surface2:#131A21; --hover:#1C2630; --line:#24303B; --line2:#2E3B47;
+    --ink:#E7EEF4; --ink2:#A6B4C1; --ink3:#74828F;
+    --brand:#3FB4E2; --brand-ink:#0F151B; --brand-soft:#0F2C3A; --brand-deep:#8DD5F3;
+    --accent:#6CC765; --accent-soft:#183019;
+    --ok:#6CC765; --ok-soft:#173018; --warn:#E5B24F; --warn-soft:#352A12; --bad:#EF7B6E; --bad-soft:#3A1B18;
+    --blue:#82AFF0; --blue-soft:#182740; --orange:#EE9D61; --orange-soft:#372213;
+    --violet:#B3A3F5; --violet-soft:#2A2342; --grey-soft:#1E2831;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3); --shadow:0 1px 2px rgba(0,0,0,.3); --shadow-lg:0 24px 64px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-[40px] rounded-ctl border border-line2 bg-surface px-3.5 py-2 text-sm font-semibold shadow-sm2 hover:bg-hover disabled:opacity-45 disabled:cursor-not-allowed; }
+  .btn-primary { @apply bg-brand text-brand-ink border-brand hover:bg-brand-deep hover:border-brand-deep; }
+  .btn-danger { @apply text-bad hover:bg-bad-soft hover:border-bad-soft; }
+  .btn-sm { @apply min-h-[34px] px-2.5 py-1 text-[0.84rem] rounded-[9px]; }
+  .card { @apply bg-surface border border-line rounded-card p-5 shadow-card; }
+  .field-label { @apply text-[0.8rem] font-semibold text-ink2; }
+  .input { @apply w-full min-h-[40px] rounded-ctl border border-line2 bg-surface px-3 py-2 text-[0.92rem] focus:border-brand focus:outline-none focus:ring-[3px] focus:ring-brand-soft; }
+  .pill { @apply inline-block rounded-full bg-grey-soft px-2.5 py-0.5 text-[0.76rem] font-semibold text-ink2 whitespace-nowrap; }
+  /* The claim tag: the brand's signature shape, with a punched hole. */
+  .tag { @apply inline-flex items-center gap-2 rounded-[5px_14px_14px_5px] bg-grey-soft px-2.5 py-0.5 pl-2 text-[0.78rem] font-semibold text-ink2 whitespace-nowrap; }
+  .tag::before { content: ''; @apply h-[7px] w-[7px] flex-none rounded-full bg-surface; box-shadow: inset 0 0 0 2px currentColor; }
+  .th { @apply bg-surface2 px-3.5 py-2.5 text-left text-[0.76rem] font-semibold text-ink3 whitespace-nowrap; }
+  .td { @apply border-b border-line px-3.5 py-2.5 text-[0.88rem] align-middle; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
